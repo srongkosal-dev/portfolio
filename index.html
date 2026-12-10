@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srong Kosal · Full-stack developer</title>
+<meta name="claude:search" content="A personal developer portfolio for a job search in Cambodia. Visitors read a short introduction, browse four featured software projects with drawn interface previews and filter them by technology, see grouped skills, and find contact details. It has a bright blue hero with an illustrated staff ID badge, like a résumé website or a hire-me page.">
+<meta name="description" content="Srong Kosal, full-stack developer in Phnom Penh, Cambodia. Laravel, React, Node.js and Python projects: a POS with KHQR payments, a pharmacy system in Khmer, a Facebook Reels publisher and a Windows desktop app.">
+<meta property="og:title" content="Srong Kosal · Full-stack developer">
+<meta property="og:description" content="Full-stack developer in Phnom Penh. Laravel, React, Node.js, Python.">
+<meta property="og:image" content="assets/photo.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233B98FF'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23061633'%3ESK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Srong Kosal, back to top"><span class="mark">SK</span><span>Srong Kosal</span></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" class="links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact" class="hire">Hire me</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-in">
+      <div class="hero-text">
+        <p class="status"><span class="dot" aria-hidden="true"></span>Open to full-time developer roles in Phnom Penh</p>
+        <p class="hi">Hi, I'm Srong Kosal.</p>
+        <h1>Full-stack developer building business software for Cambodia.</h1>
+        <p class="lead">I build complete systems, from the database and API to the screen people use every day: a point of sale with KHQR payments, a pharmacy system in Khmer, a Facebook Reels publisher for 30+ Pages and a Windows desktop app.</p>
+        <div class="cta">
+          <a class="btn solid" href="#projects">See my projects</a>
+          <a class="btn line" href="#contact">Contact me</a>
+          <button class="btn line" id="printCv" type="button">Save CV as PDF</button>
+        </div>
+      </div>
+
+      <figure class="badge-wrap">
+        <div class="strap" aria-hidden="true"></div>
+        <div class="badge" role="img" aria-label="Developer ID badge: Srong Kosal, full-stack developer, based in Phnom Penh, open to work">
+          <div class="clip" aria-hidden="true"></div>
+          <div class="badge-top"><span class="mark sm">SK</span><span>Developer pass</span><span class="no">No. 2026</span></div>
+          <img src="assets/photo.jpg" alt="" width="600" height="771">
+          <div class="badge-body">
+            <strong>Srong Kosal</strong>
+            <span class="role">Full-stack developer</span>
+            <dl>
+              <div><dt>Based in</dt><dd>Phnom Penh</dd></div>
+              <div><dt>Main stack</dt><dd>Laravel · React</dd></div>
+              <div><dt>Status</dt><dd class="ok">Open to work</dd></div>
+            </dl>
+            <div class="barcode" id="barcode" aria-hidden="true"></div>
+            <small>github.com/srongkosal-dev</small>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="band numbers" aria-label="Project facts">
+    <ul class="facts">
+      <li><b>4</b><span>complete systems built end to end</span></li>
+      <li><b>30+</b><span>Facebook Pages run from one PagePilot dashboard</span></li>
+      <li><b>70</b><span>automated tests in TikTok Content Manager</span></li>
+      <li><b>12</b><span>related tables behind the MiniMart POS</span></li>
+    </ul>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="band about" id="about">
+    <div class="wrap two">
+      <div>
+        <h2>About me</h2>
+        <p>I'm a developer from Phnom Penh. I like software that solves a real problem for a real business: a cashier closing a sale, a pharmacist checking stock, a team publishing videos on time.</p>
+        <p>Most of my work is in <strong>PHP and Laravel</strong> with <strong>React</strong> on the front end, and I also build with <strong>Node.js</strong>, <strong>Python</strong>, <strong>Flutter</strong> and <strong>Java Spring Boot</strong>. I take a project from the database design to deployment, and I write the tests and documentation as I go.</p>
+        <p>I'm looking for a full-time role as a <strong>full-stack, back-end or web developer</strong> where I can keep learning from an experienced team.</p>
+      </div>
+      <div>
+        <h3>How I work</h3>
+        <ul class="ways">
+          <li><b>Built for local businesses.</b> I've built Bakong KHQR payments, Khmer-language screens and roles that match how shops really work: admin, manager and cashier.</li>
+          <li><b>Safe with data.</b> Passwords are hashed, access is checked by role, and secrets stay out of Git.</li>
+          <li><b>Reliable when things fail.</b> I use idempotent checkout, retries with backoff and per-Page locks, so a network error never sells or posts twice.</li>
+          <li><b>Tested and documented.</b> I write feature tests and pytest suites, and document the architecture and ER diagrams so the next developer can take over.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="band projects" id="projects">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>Selected projects</h2>
+          <p class="sub">I designed and built each of these four systems on my own. Filter them by technology.</p>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects by technology"></div>
+      </div>
+      <div id="projectList" class="plist"></div>
+      <p class="empty" id="empty" hidden>No project uses that technology yet.</p>
+
+      <h3 class="more-h">Earlier and smaller work</h3>
+      <ul class="more" id="moreList"></ul>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="band skills" id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="sub">The tools I've used in the projects above.</p>
+      <div class="sgrid" id="skillGrid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Let's work together</h2>
+      <p class="lead">I'm ready to start now and happy to do a technical interview, a coding test or a walkthrough of any project above.</p>
+      <ul class="clist" id="contactList"></ul>
+      <p class="copied" id="copied" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© <span id="year">2026</span> Srong Kosal · Phnom Penh, Cambodia</span>
+  <a href="#top">Back to top</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
