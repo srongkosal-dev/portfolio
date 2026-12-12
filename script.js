@@ -31,6 +31,23 @@ const PROJECTS = [
     shot: 'cal'
   },
   {
+    name: 'KHMER SPOT SHOP',
+    kind: 'Football e-commerce store for Cambodia',
+    repo: 'https://github.com/srongkosal-dev/Ecommerce', public: false,
+    summary: 'A complete online football shop with a customer storefront and an admin panel, so the owner can run the store without touching code.',
+    points: [
+      'Catalogue with multi-select filters, live search suggestions, sorting and paging',
+      'Product pages with photo gallery, size buttons and stock per size',
+      'Slide-out shopping bag, discount codes, checkout with delivery zones, and order tracking',
+      'Customer accounts with order history, cancelling, wishlist and reviews',
+      'Admin panel for products, brands, teams, coupons, banners, orders and store settings',
+      'Feature tests for checkout, coupons, stock per size, free delivery and admin access'
+    ],
+    tags: ['Laravel 12', 'PHP', 'Blade', 'JavaScript', 'CSS', 'Vite', 'SQLite'],
+    filters: ['Laravel'],
+    shot: 'shop'
+  },
+  {
     name: 'MiniMart POS',
     kind: 'Point of sale for grocery shops and mini-marts',
     repo: 'https://github.com/srongkosal-dev/MiniMart', public: false,
@@ -71,7 +88,7 @@ const PROJECTS = [
       'Background download queue with pause, resume, cancel, retry and duplicate detection',
       'Pulls out the caption, emojis, hashtags, thumbnail and metadata for each video',
       'Video library with an in-app player, search, filters and sorting',
-      '70 automated tests, including a 300-item queue and restart recovery',
+      '90+ automated tests, including a 300-item queue and restart recovery',
       'Shipped as a Windows .exe and installer with FFmpeg bundled and a built-in self-test'
     ],
     tags: ['Python', 'CustomTkinter', 'SQLite', 'yt-dlp', 'FFmpeg', 'pytest', 'PyInstaller'],
@@ -137,6 +154,14 @@ const SHOTS = {
     }
     return `<div class="bar"><i></i><i></i><i></i><span>PagePilot · Scheduler, week view</span></div><div class="scr cal">${cells}</div>`;
   },
+  shop: () => `<div class="bar"><i></i><i></i><i></i><span>KHMER SPOT SHOP · Storefront</span></div>
+    <div class="scr shop">
+      <div class="sbanner"><b>New season kits</b><span>Free delivery in Phnom Penh over $50</span></div>
+      <div class="sgrid-mini">
+        ${[['Home jersey', '$24.00', 'Sale', '#E5323B'], ['Away jersey', '$22.00', 'New', '#3B98FF'], ['Training top', '$18.00', '', '#1f9d6b'], ['Goalkeeper kit', '$26.00', '2 left', '#f2a516']]
+          .map(([n, p, b, c]) => `<div class="pcard"><div class="pimg" style="--c:${c}">${b ? `<em>${b}</em>` : ''}<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 6l-9 5 4 8 4-2v17h16V17l4 2 4-8-9-5c-1 3-4 5-7 5s-6-2-7-5z"/></svg></div><span>${n}</span><b>${p}</b></div>`).join('')}
+      </div>
+    </div>`,
   pos: () => `<div class="bar"><i></i><i></i><i></i><span>MiniMart POS · Checkout</span></div>
     <div class="scr pos">
       <div class="cart">
