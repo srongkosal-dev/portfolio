@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Srong Kosal · Full-stack developer</title>
-<meta name="claude:search" content="A personal developer portfolio for a job search in Cambodia. Visitors read a short introduction, browse five featured software projects with drawn interface previews and filter them by technology, see grouped skills, and find contact details. It has a bright blue hero with an illustrated staff ID badge, like a résumé website or a hire-me page.">
-<meta name="description" content="Srong Kosal, full-stack developer in Phnom Penh, Cambodia. Laravel, React, Node.js and Python projects: a POS with KHQR payments, a pharmacy system in Khmer, a Facebook Reels publisher and a Windows desktop app.">
+<meta name="claude:search" content="A personal developer portfolio for a job search in Cambodia. Visitors read a short introduction, browse three featured software projects with drawn interface previews and filter them by technology, see grouped skills, and find contact details. It has a bright blue hero with an illustrated staff ID badge, like a résumé website or a hire-me page.">
+<meta name="description" content="Srong Kosal, full-stack developer in Phnom Penh, Cambodia. Laravel, React and Node.js projects: a POS with KHQR payments, a football e-commerce store and a pharmacy system in Khmer.">
 <meta property="og:title" content="Srong Kosal · Full-stack developer">
-<meta property="og:description" content="Full-stack developer in Phnom Penh. Laravel, React, Node.js, Python.">
+<meta property="og:description" content="Full-stack developer in Phnom Penh. Laravel, React, Node.js.">
 <meta property="og:image" content="assets/photo.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233B98FF'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23061633'%3ESK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +36,7 @@
         <p class="status"><span class="dot" aria-hidden="true"></span>Open to full-time developer roles in Phnom Penh</p>
         <p class="hi">Hi, I'm Srong Kosal.</p>
         <h1>Full-stack developer building business software for Cambodia.</h1>
-        <p class="lead">I build complete systems, from the database and API to the screen people use every day: a point of sale with KHQR payments, a football e-commerce store, a pharmacy system in Khmer, a Facebook Reels publisher for 30+ Pages and a Windows desktop app.</p>
+        <p class="lead">I build complete systems, from the database and API to the screen people use every day: a point of sale with Bakong KHQR payments, a football e-commerce store with its own admin panel, and a pharmacy system in Khmer.</p>
         <div class="cta">
           <a class="btn solid" href="#projects">See my projects</a>
           <a class="btn line" href="#contact">Contact me</a>
@@ -69,9 +69,9 @@
   <!-- NUMBERS -->
   <section class="band numbers" aria-label="Project facts">
     <ul class="facts">
-      <li><b>5</b><span>complete systems built end to end</span></li>
-      <li><b>30+</b><span>Facebook Pages run from one PagePilot dashboard</span></li>
-      <li><b>90+</b><span>automated tests in TikTok Content Manager</span></li>
+      <li><b>3</b><span>complete systems built end to end</span></li>
+      <li><b>29</b><span>feature tests across MiniMart POS and KHMER SPOT SHOP</span></li>
+      <li><b>4</b><span>staff roles with their own dashboard in PharmaSys</span></li>
       <li><b>12</b><span>related tables behind the MiniMart POS</span></li>
     </ul>
   </section>
@@ -81,8 +81,8 @@
     <div class="wrap two">
       <div>
         <h2>About me</h2>
-        <p>I'm a developer from Phnom Penh. I like software that solves a real problem for a real business: a cashier closing a sale, a pharmacist checking stock, a team publishing videos on time.</p>
-        <p>Most of my work is in <strong>PHP and Laravel</strong> with <strong>React</strong> on the front end, and I also build with <strong>Node.js</strong>, <strong>Python</strong>, <strong>Flutter</strong> and <strong>Java Spring Boot</strong>. I take a project from the database design to deployment, and I write the tests and documentation as I go.</p>
+        <p>I'm a developer from Phnom Penh. I like software that solves a real problem for a real business: a cashier closing a sale, a pharmacist checking stock, a customer ordering a football shirt in the right size.</p>
+        <p>Most of my work is in <strong>PHP and Laravel</strong> with <strong>React</strong> on the front end, and I also build with <strong>Node.js</strong>, <strong>Flutter</strong> and <strong>Java Spring Boot</strong>. I take a project from the database design to the finished screens, and I write the tests and documentation as I go.</p>
         <p>I'm looking for a full-time role as a <strong>full-stack, back-end or web developer</strong> where I can keep learning from an experienced team.</p>
       </div>
       <div>
@@ -90,8 +90,8 @@
         <ul class="ways">
           <li><b>Built for local businesses.</b> I've built Bakong KHQR payments, Khmer-language screens and roles that match how shops really work: admin, manager and cashier.</li>
           <li><b>Safe with data.</b> Passwords are hashed, access is checked by role, and secrets stay out of Git.</li>
-          <li><b>Reliable when things fail.</b> I use idempotent checkout, retries with backoff and per-Page locks, so a network error never sells or posts twice.</li>
-          <li><b>Tested and documented.</b> I write feature tests and pytest suites, and document the architecture and ER diagrams so the next developer can take over.</li>
+          <li><b>Reliable when things fail.</b> Checkout is idempotent, stock is checked per size, and a KHQR sale only takes stock after Bakong confirms payment, so a network error never sells twice.</li>
+          <li><b>Tested and documented.</b> I write feature tests for the important flows, and document the project structure and ER diagrams so the next developer can take over.</li>
         </ul>
       </div>
     </div>
@@ -103,7 +103,7 @@
       <div class="head">
         <div>
           <h2>Selected projects</h2>
-          <p class="sub">I designed and built each of these five systems on my own. Filter them by technology.</p>
+          <p class="sub">I designed and built each of these three systems on my own. Filter them by technology.</p>
         </div>
         <div class="filters" id="filters" role="group" aria-label="Filter projects by technology"></div>
       </div>
@@ -119,7 +119,7 @@
   <section class="band skills" id="skills">
     <div class="wrap">
       <h2>Skills</h2>
-      <p class="sub">The tools I've used in the projects above.</p>
+      <p class="sub">The tools I work with.</p>
       <div class="sgrid" id="skillGrid"></div>
     </div>
   </section>

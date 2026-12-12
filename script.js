@@ -15,20 +15,21 @@ const CONTACT = {
 /* Set public: true after you make a repository public on GitHub. */
 const PROJECTS = [
   {
-    name: 'PagePilot',
-    kind: 'Multi-account Facebook Reels publisher',
-    repo: 'https://github.com/srongkosal-dev/PagePilot', public: false,
-    summary: 'One dashboard to manage several Facebook accounts and 30+ Pages and publish Reels to them on a schedule through the official Meta Graph API.',
+    name: 'MiniMart POS',
+    kind: 'Point of sale for grocery shops and mini-marts',
+    repo: 'https://github.com/srongkosal-dev/MiniMart', public: false,
+    summary: 'A responsive point of sale and store management system with Bakong KHQR payments, made for the way small shops in Cambodia sell.',
     points: [
-      'Connects several Facebook accounts with OAuth and syncs their Pages',
-      'Chunked, resumable video uploads with duplicate detection',
-      'Publishing queue with 5 workers, per-Page locks and retries with backoff',
-      'Scheduler calendar (month, week, day) and a full history of every attempt',
-      'Docker deployment: nginx, PHP-FPM, MySQL 8.4, Redis, queue workers'
+      'Dynamic KHQR checkout with payment verify, retry and cancel',
+      'Admin, manager and cashier roles with different access',
+      'Products, suppliers, purchases, inventory adjustments and stock history',
+      'Sales reports by date range, and voided sales',
+      'Idempotency keys on checkout, so a retried request never charges twice',
+      '12-table MariaDB schema, documented with an ER diagram, plus feature tests'
     ],
-    tags: ['Laravel 13', 'PHP 8.3', 'React 19', 'TypeScript', 'Tailwind CSS', 'MySQL', 'Redis', 'Docker'],
+    tags: ['Laravel 12', 'React', 'Vite', 'Axios', 'MariaDB', 'KHQR'],
     filters: ['Laravel', 'React'],
-    shot: 'cal'
+    shot: 'pos'
   },
   {
     name: 'KHMER SPOT SHOP',
@@ -48,23 +49,6 @@ const PROJECTS = [
     shot: 'shop'
   },
   {
-    name: 'MiniMart POS',
-    kind: 'Point of sale for grocery shops and mini-marts',
-    repo: 'https://github.com/srongkosal-dev/MiniMart', public: false,
-    summary: 'A responsive point of sale and store management system with Bakong KHQR payments, made for the way small shops in Cambodia sell.',
-    points: [
-      'Dynamic KHQR checkout with payment verify, retry and cancel',
-      'Admin, manager and cashier roles with different access',
-      'Products, suppliers, purchases, inventory adjustments and stock history',
-      'Sales reports by date range, and voided sales',
-      'Idempotency keys on checkout, so a retried request never charges twice',
-      '12-table MariaDB schema, documented with an ER diagram, plus feature tests'
-    ],
-    tags: ['Laravel 12', 'React', 'Vite', 'Axios', 'MariaDB', 'KHQR'],
-    filters: ['Laravel', 'React'],
-    shot: 'pos'
-  },
-  {
     name: 'PharmaSys',
     kind: 'Pharmacy management system in Khmer',
     repo: 'https://github.com/srongkosal-dev/Pharmacy', public: false,
@@ -78,22 +62,6 @@ const PROJECTS = [
     tags: ['Node.js', 'Express', 'SQL Server', 'JWT', 'JavaScript', 'HTML/CSS'],
     filters: ['Node.js'],
     shot: 'ph'
-  },
-  {
-    name: 'TikTok Content Manager',
-    kind: 'Windows desktop app for video content teams',
-    repo: 'https://github.com/srongkosal-dev/TikTokContentManager', public: false,
-    summary: 'A desktop app for bulk video downloading and organising: it saves each video with its caption, hashtags and thumbnail in a searchable library.',
-    points: [
-      'Background download queue with pause, resume, cancel, retry and duplicate detection',
-      'Pulls out the caption, emojis, hashtags, thumbnail and metadata for each video',
-      'Video library with an in-app player, search, filters and sorting',
-      '90+ automated tests, including a 300-item queue and restart recovery',
-      'Shipped as a Windows .exe and installer with FFmpeg bundled and a built-in self-test'
-    ],
-    tags: ['Python', 'CustomTkinter', 'SQLite', 'yt-dlp', 'FFmpeg', 'pytest', 'PyInstaller'],
-    filters: ['Python'],
-    shot: 'dl'
   }
 ];
 
@@ -109,7 +77,7 @@ const SKILLS = [
   { group: 'Databases', items: ['MySQL', 'MariaDB', 'SQL Server', 'SQLite', 'Redis', 'Database design and ER diagrams'] },
   { group: 'Security', items: ['OAuth', 'JWT', 'Password hashing', 'Role-based access', 'CSRF protection'] },
   { group: 'Tools and delivery', items: ['Git and GitHub', 'Docker', 'nginx', 'XAMPP', 'pytest', 'PyInstaller', 'Feature tests'] },
-  { group: 'For Cambodian businesses', items: ['Bakong KHQR payments', 'Khmer-language interfaces', 'Point-of-sale workflows', 'Facebook Graph API'], local: true },
+  { group: 'For Cambodian businesses', items: ['Bakong KHQR payments', 'Khmer-language interfaces', 'Point-of-sale workflows', 'Online stores with delivery zones'], local: true },
   { group: 'Mobile and desktop', items: ['Flutter', 'Dart', 'CustomTkinter desktop apps'] },
   { group: 'Languages', items: ['Khmer (native)', 'English'] }
 ];
@@ -145,15 +113,6 @@ function qrPattern() {
 }
 
 const SHOTS = {
-  cal: () => {
-    const posts = { 1: ['09:00 Reel', ''], 2: ['12:30 Reel', 'g'], 4: ['18:00 Reel', 'r'], 5: ['09:00 Reel', ''], 8: ['20:00 Reel', 'g'], 9: ['12:30 Reel', ''], 11: ['09:00 Reel', 'r'], 12: ['18:00 Reel', ''], 15: ['12:30 Reel', 'g'], 16: ['09:00 Reel', ''], 18: ['20:00 Reel', 'r'], 19: ['09:00 Reel', 'g'] };
-    let cells = '';
-    for (let d = 1; d <= 21; d++) {
-      const p = posts[d];
-      cells += `<div>${d}${p ? `<em class="${p[1]}">${p[0]}</em>` : ''}</div>`;
-    }
-    return `<div class="bar"><i></i><i></i><i></i><span>PagePilot · Scheduler, week view</span></div><div class="scr cal">${cells}</div>`;
-  },
   shop: () => `<div class="bar"><i></i><i></i><i></i><span>KHMER SPOT SHOP · Storefront</span></div>
     <div class="scr shop">
       <div class="sbanner"><b>New season kits</b><span>Free delivery in Phnom Penh over $50</span></div>
@@ -182,26 +141,18 @@ const SHOTS = {
         <p><span>ORS sachet</span><span>5</span><span class="tag-low">Low</span></p>
         <p><span>Cetirizine 10 mg</span><span>130</span><span class="tag-ok">OK</span></p>
       </div>
-    </div>`,
-  dl: () => `<div class="bar"><i></i><i></i><i></i><span>TikTok Content Manager · Downloads</span></div>
-    <div class="scr dl">
-      <div class="q">
-        ${[['Video 1 of 300', 100], ['Video 2 of 300', 100], ['Video 3 of 300', 64], ['Video 4 of 300', 22], ['Video 5 of 300', 0]]
-          .map(([t, p]) => `<p>${t}<span class="pb"><i style="width:${p}%"></i></span></p>`).join('')}
-      </div>
-      <div class="thumbs">${'<i></i>'.repeat(6)}</div>
     </div>`
 };
 
 /* ---------- render projects ---------- */
-const FILTERS = ['All', 'Laravel', 'React', 'Node.js', 'Python'];
+const FILTERS = ['All', 'Laravel', 'React', 'Node.js'];
 let current = 'All';
 
 function renderProjects() {
   const list = PROJECTS.filter(p => current === 'All' || p.filters.includes(current));
   $('#projectList').innerHTML = list.map(p => `
     <article class="proj">
-      <div class="shot${p.shot === 'dl' ? ' dark' : ''}" aria-hidden="true"><div class="win">${SHOTS[p.shot]()}</div></div>
+      <div class="shot" aria-hidden="true"><div class="win">${SHOTS[p.shot]()}</div></div>
       <div>
         <h3>${esc(p.name)}</h3>
         <p class="kind">${esc(p.kind)}</p>
