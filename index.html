@@ -3,142 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Srong Kosal · Full-stack developer</title>
-<meta name="claude:search" content="A personal developer portfolio for a job search in Cambodia. Visitors read a short introduction, browse three featured software projects with drawn interface previews and filter them by technology, see grouped skills, and find contact details. It has a bright blue hero with an illustrated staff ID badge, like a résumé website or a hire-me page.">
-<meta name="description" content="Srong Kosal, full-stack developer in Phnom Penh, Cambodia. Laravel, React and Node.js projects: a POS with KHQR payments, a football e-commerce store and a pharmacy system in Khmer.">
-<meta property="og:title" content="Srong Kosal · Full-stack developer">
-<meta property="og:description" content="Full-stack developer in Phnom Penh. Laravel, React, Node.js.">
+<title>Srong Kosal · Software Developer</title>
+<meta name="claude:search" content="A dark, modern personal portfolio for a software developer in Phnom Penh, Cambodia. A fixed side panel holds the photo, name, section links and social links while About, Projects, Skills, Education and Contact scroll beside it. Project cards show app screenshots and previews with a technology filter, like a typical developer portfolio or résumé site.">
+<meta name="description" content="Srong Kosal, software developer in Phnom Penh, Cambodia. Laravel, React and Node.js projects: a POS with Bakong KHQR payments, a football e-commerce store and a pharmacy system in Khmer.">
+<meta property="og:title" content="Srong Kosal · Software Developer">
+<meta property="og:description" content="Software developer in Phnom Penh. Laravel, React, Node.js.">
 <meta property="og:image" content="assets/photo.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233B98FF'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23061633'%3ESK%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233B98FF'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%230b1220'%3ESK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="glow" aria-hidden="true"></div>
+<a class="skip" href="#about">Skip to content</a>
 
-<header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="Srong Kosal, back to top"><span class="mark">SK</span><span>Srong Kosal</span></a>
-  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
-  <nav id="links" class="links">
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact" class="hire">Hire me</a>
+<!-- Phone / tablet top bar -->
+<header class="topbar">
+  <a class="brand" href="#top"><span class="mark">SK</span>Srong Kosal</a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
   </nav>
 </header>
 
-<main>
-  <!-- HERO -->
-  <section class="hero" id="top">
-    <div class="hero-in">
-      <div class="hero-text">
-        <p class="status"><span class="dot" aria-hidden="true"></span>Open to full-time developer roles in Phnom Penh</p>
-        <p class="hi">Hi, I'm Srong Kosal.</p>
-        <h1>Full-stack developer building business software for Cambodia.</h1>
-        <p class="lead">I build complete systems, from the database and API to the screen people use every day: a point of sale with Bakong KHQR payments, a football e-commerce store with its own admin panel, and a pharmacy system in Khmer.</p>
-        <div class="cta">
-          <a class="btn solid" href="#projects">See my projects</a>
-          <a class="btn line" href="#contact">Contact me</a>
-          <button class="btn line" id="printCv" type="button">Save CV as PDF</button>
-        </div>
+<div class="layout" id="top">
+  <!-- Side panel -->
+  <aside class="side">
+    <div class="side-in">
+      <div class="who">
+        <img class="avatar" src="assets/photo.jpg" alt="Portrait of Srong Kosal" width="600" height="771">
+        <p class="open"><span class="dot" aria-hidden="true"></span>Open to work · Phnom Penh</p>
       </div>
+      <h1>Srong Kosal</h1>
+      <p class="role">Software Developer</p>
+      <p class="pitch">I build web systems for Cambodian businesses: point of sale, online shops and pharmacy software, from the database to the screen.</p>
 
-      <figure class="badge-wrap">
-        <div class="strap" aria-hidden="true"></div>
-        <div class="badge" role="img" aria-label="Developer ID badge: Srong Kosal, full-stack developer, based in Phnom Penh, open to work">
-          <div class="clip" aria-hidden="true"></div>
-          <div class="badge-top"><span class="mark sm">SK</span><span>Developer pass</span><span class="no">No. 2026</span></div>
-          <img src="assets/photo.jpg" alt="" width="600" height="771">
-          <div class="badge-body">
-            <strong>Srong Kosal</strong>
-            <span class="role">Full-stack developer</span>
-            <dl>
-              <div><dt>Based in</dt><dd>Phnom Penh</dd></div>
-              <div><dt>Main stack</dt><dd>Laravel · React</dd></div>
-              <div><dt>Status</dt><dd class="ok">Open to work</dd></div>
-            </dl>
-            <div class="barcode" id="barcode" aria-hidden="true"></div>
-            <small>github.com/srongkosal-dev</small>
-          </div>
-        </div>
-      </figure>
+      <nav class="toc" aria-label="Sections">
+        <a href="#about"><i></i>About</a>
+        <a href="#projects"><i></i>Projects</a>
+        <a href="#skills"><i></i>Skills</a>
+        <a href="#education"><i></i>Education</a>
+        <a href="#contact"><i></i>Contact</a>
+      </nav>
+
+      <div class="cta">
+        <a class="btn primary" href="#contact">Hire me</a>
+        <a class="btn ghost" id="cvBtn" href="#" hidden download>Download CV</a>
+        <a class="btn ghost" href="#projects">View projects</a>
+      </div>
+      <ul class="socials" id="socials" aria-label="Links"></ul>
     </div>
-  </section>
+  </aside>
 
-  <!-- NUMBERS -->
-  <section class="band numbers" aria-label="Project facts">
-    <ul class="facts">
-      <li><b>3</b><span>complete systems built end to end</span></li>
-      <li><b>29</b><span>feature tests across MiniMart POS and KHMER SPOT SHOP</span></li>
-      <li><b>4</b><span>staff roles with their own dashboard in PharmaSys</span></li>
-      <li><b>12</b><span>related tables behind the MiniMart POS</span></li>
-    </ul>
-  </section>
+  <main class="main">
+    <!-- ABOUT -->
+    <section id="about" class="sec" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <p>I'm a fourth-year Software Development student at <strong>Norton University</strong> in Phnom Penh. I build complete web systems: the database design, the API and the screens people use every day.</p>
+      <p>My main tools are <strong>PHP and Laravel</strong> with <strong>React</strong> on the front end, and I also build with <strong>Node.js and Express</strong>. My projects solve real problems for local businesses: a point of sale with Bakong KHQR payments, a football e-commerce store with its own admin panel, and a pharmacy system with a Khmer interface.</p>
+      <p>I'm looking for a full-time role as a <strong>software developer or web developer</strong> where I can keep growing with an experienced team.</p>
 
-  <!-- ABOUT -->
-  <section class="band about" id="about">
-    <div class="wrap two">
-      <div>
-        <h2>About me</h2>
-        <p>I'm a developer from Phnom Penh. I like software that solves a real problem for a real business: a cashier closing a sale, a pharmacist checking stock, a customer ordering a football shirt in the right size.</p>
-        <p>Most of my work is in <strong>PHP and Laravel</strong> with <strong>React</strong> on the front end, and I also build with <strong>Node.js</strong>, <strong>Flutter</strong> and <strong>Java Spring Boot</strong>. I take a project from the database design to the finished screens, and I write the tests and documentation as I go.</p>
-        <p>I'm looking for a full-time role as a <strong>full-stack, back-end or web developer</strong> where I can keep learning from an experienced team.</p>
-      </div>
-      <div>
-        <h3>How I work</h3>
-        <ul class="ways">
-          <li><b>Built for local businesses.</b> I've built Bakong KHQR payments, Khmer-language screens and roles that match how shops really work: admin, manager and cashier.</li>
-          <li><b>Safe with data.</b> Passwords are hashed, access is checked by role, and secrets stay out of Git.</li>
-          <li><b>Reliable when things fail.</b> Checkout is idempotent, stock is checked per size, and a KHQR sale only takes stock after Bakong confirms payment, so a network error never sells twice.</li>
-          <li><b>Tested and documented.</b> I write feature tests for the important flows, and document the project structure and ER diagrams so the next developer can take over.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+      <ul class="stats">
+        <li><b>3</b><span>complete systems built on my own</span></li>
+        <li><b>29</b><span>automated feature tests</span></li>
+        <li><b>Year 4</b><span>Software Development, Norton University</span></li>
+      </ul>
 
-  <!-- PROJECTS -->
-  <section class="band projects" id="projects">
-    <div class="wrap">
-      <div class="head">
-        <div>
-          <h2>Selected projects</h2>
-          <p class="sub">I designed and built each of these three systems on my own. Filter them by technology.</p>
-        </div>
+      <h3 class="sub-h">How I work</h3>
+      <ul class="ways" id="ways"></ul>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="sec" aria-labelledby="projects-h">
+      <div class="sec-head">
+        <h2 id="projects-h">Projects</h2>
         <div class="filters" id="filters" role="group" aria-label="Filter projects by technology"></div>
       </div>
-      <div id="projectList" class="plist"></div>
+      <div class="plist" id="projectList"></div>
       <p class="empty" id="empty" hidden>No project uses that technology yet.</p>
 
-      <h3 class="more-h">Earlier and smaller work</h3>
+      <h3 class="sub-h">Other projects</h3>
       <ul class="more" id="moreList"></ul>
-    </div>
-  </section>
+    </section>
 
-  <!-- SKILLS -->
-  <section class="band skills" id="skills">
-    <div class="wrap">
-      <h2>Skills</h2>
-      <p class="sub">The tools I work with.</p>
+    <!-- SKILLS -->
+    <section id="skills" class="sec" aria-labelledby="skills-h">
+      <h2 id="skills-h">Skills</h2>
+      <ul class="logos" id="logos" aria-label="Main technologies"></ul>
       <div class="sgrid" id="skillGrid"></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <h2>Let's work together</h2>
-      <p class="lead">I'm ready to start now and happy to do a technical interview, a coding test or a walkthrough of any project above.</p>
+    <!-- EDUCATION -->
+    <section id="education" class="sec" aria-labelledby="education-h">
+      <h2 id="education-h">Education</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="sec contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Let's work together</h2>
+      <p>I'm ready to start now, and happy to do a technical interview, a coding test or a walkthrough of any project above.</p>
+      <div class="contact-main" id="contactMain"></div>
       <ul class="clist" id="contactList"></ul>
       <p class="copied" id="copied" role="status" aria-live="polite"></p>
-    </div>
-  </section>
-</main>
+    </section>
 
-<footer class="foot">
-  <span>© <span id="year">2026</span> Srong Kosal · Phnom Penh, Cambodia</span>
-  <a href="#top">Back to top</a>
-</footer>
+    <footer class="foot">
+      <span>© <span id="year">2026</span> Srong Kosal · Phnom Penh, Cambodia</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </main>
+</div>
 
 <script src="script.js"></script>
 </body>
