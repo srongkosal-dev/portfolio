@@ -5,9 +5,10 @@ Plain HTML, CSS and JavaScript. No build step.
 | File | What's in it |
 |---|---|
 | `index.html` | Page structure and text (hero, about, sections) |
-| `style.css` | All styling, light and dark mode, and the print layout ("Save CV as PDF") |
+| `style.css` | All styling and the print layout |
 | `script.js` | **Your data**: contact details, projects, skills. Edit the top of this file. |
-| `assets/photo.jpg` | Profile photo |
+| `assets/portrait.jpg` | Round hero photo (square, 720 × 720) |
+| `assets/og.jpg` | Preview image when the link is shared |
 
 ## Update your details
 
