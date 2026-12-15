@@ -17,26 +17,26 @@ const CONTACT = {
    image: a real screenshot in assets/; otherwise a drawn preview (shot) is used. */
 const PROJECTS = [
   {
-    name: 'MiniMart POS',
-    kind: 'Point of sale for grocery shops and mini-marts',
+    name: 'Coffee Shop POS',
+    kind: 'Point of sale and back office for a coffee shop',
     year: '2026',
-    repo: 'https://github.com/srongkosal-dev/MiniMart', public: false,
-    summary: 'A responsive point of sale and store management system with barcode checkout and split payments, made for the way small shops in Cambodia sell.',
+    repo: 'https://github.com/srongkosal-dev/coffee-shop-pos', public: true,
+    summary: 'A complete coffee shop system in Khmer and English, from taking an order at the counter to the monthly profit and loss report.',
     points: [
-      'Barcode product search, discounts and split payments by cash, bank transfer and card',
-      'Admin, manager and cashier roles with different access',
-      'Products, suppliers, purchases, inventory and sales reports',
-      'Idempotent checkout and 17 feature tests, so a retried request never sells twice'
+      'Checkout with sugar, ice, size and add-on options, discounts, and split payments in riel and dollars',
+      'Recipes deduct ingredients from stock automatically, and a sale is not saved if one runs short',
+      'Suppliers, purchases, expenses, and daily, monthly and yearly profit reports',
+      'Admin, manager and cashier roles, with 105 automated tests'
     ],
-    tags: ['Laravel 12', 'React', 'Vite', 'MariaDB'],
+    tags: ['Laravel 13', 'React 19', 'SQL Server', 'Vite', 'REST API'],
     filters: ['Laravel', 'React'],
-    shot: 'pos', url: 'minimart.local/pos'
+    image: 'assets/coffeepos.jpg', url: 'coffeepos.local/pos'
   },
   {
     name: 'KHMER SPOT SHOP',
     kind: 'Football e-commerce store for Cambodia',
     year: '2026',
-    repo: 'https://github.com/srongkosal-dev/Ecommerce', public: false,
+    repo: 'https://github.com/srongkosal-dev/Ecommerce', public: true,
     summary: 'A complete online football shop with a customer storefront and an admin panel, so the owner can run the store without touching code.',
     points: [
       'Catalogue with multi-select filters, live search, sorting and paging',
@@ -52,7 +52,7 @@ const PROJECTS = [
     name: 'PharmaSys',
     kind: 'Pharmacy management system in Khmer',
     year: '2026',
-    repo: 'https://github.com/srongkosal-dev/Pharmacy', public: false,
+    repo: 'https://github.com/srongkosal-dev/Pharmacy', public: true,
     summary: 'A pharmacy system with a Khmer-language interface and separate dashboards for each role in the shop.',
     points: [
       'Dashboards for admin, manager, pharmacist and cashier',
@@ -74,7 +74,7 @@ const MORE = [
 const WAYS = [
   { t: 'Built for local businesses', d: 'Point-of-sale checkout, Khmer-language screens, and roles that match how shops really work.' },
   { t: 'Safe with data', d: 'Hashed passwords, role checks on the server, and secrets kept out of Git.' },
-  { t: 'Reliable when things fail', d: 'Idempotent checkout and stock checks, so a network error never sells twice.' },
+  { t: 'Reliable when things fail', d: 'Each sale is saved in one database transaction, so if stock runs short nothing is half-saved.' },
   { t: 'Tested and documented', d: 'Feature tests for the important flows, plus ER diagrams and clear READMEs.' }
 ];
 
@@ -120,23 +120,6 @@ const svg = (n, s = 20) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" 
 
 /* Drawn previews for apps that need a login to screenshot */
 const SHOTS = {
-  pos: () => `
-    <div class="app">
-      <div class="app-side"><b>MM</b><i class="on"></i><i></i><i></i><i></i><i></i></div>
-      <div class="app-main">
-        <div class="app-top"><b>Checkout</b><span>Cashier · Counter 1</span></div>
-        <div class="pos">
-          <div class="cart">
-            <p><span>Jasmine rice 5 kg</span><em>1</em><b>$6.50</b></p>
-            <p><span>Fresh milk 1 L</span><em>2</em><b>$3.00</b></p>
-            <p><span>Instant noodles</span><em>5</em><b>$1.75</b></p>
-            <p><span>Drinking water 1.5 L</span><em>6</em><b>$1.50</b></p>
-            <p class="tot"><span>Total</span><em></em><b>$12.75</b></p>
-          </div>
-          <div class="paybox"><div class="ph">Split payment</div><p><span>Cash</span><b>$10.00</b></p><p><span>Bank transfer</span><b>$2.75</b></p><p class="paid"><span>Paid</span><b>$12.75</b></p><small>✓ Sale complete</small></div>
-        </div>
-      </div>
-    </div>`,
   ph: () => `
     <div class="app">
       <div class="app-side green"><b>Rx</b><i class="on"></i><i></i><i></i><i></i><i></i></div>
