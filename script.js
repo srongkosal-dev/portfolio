@@ -236,14 +236,19 @@ document.addEventListener('click', async e => {
 if (CONTACT.cv) { const b = $('#cvBtn'); b.href = CONTACT.cv; b.hidden = false; }
 
 /* ---------- Highlight the section in view ---------- */
-const navLinks = [...document.querySelectorAll('.toc a, .topnav a')];
+const navLinks = [...document.querySelectorAll('.links a')];
 const spy = new IntersectionObserver(entries => {
   entries.forEach(en => {
     if (!en.isIntersecting) return;
     navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
   });
 }, { rootMargin: '-35% 0px -60% 0px' });
-document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+document.querySelectorAll('#top, main section[id]').forEach(s => spy.observe(s));
+
+/* ---------- Solid nav bar once the page scrolls ---------- */
+const nav = $('.nav');
+const onScroll = () => nav.classList.toggle('solid', scrollY > 8);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 /* ---------- Soft light that follows the mouse (desktop only) ---------- */
 const glow = $('.glow');

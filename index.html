@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Srong Kosal · Software Developer</title>
-<meta name="claude:search" content="A dark, modern personal portfolio for a software developer in Phnom Penh, Cambodia. A fixed side panel holds the photo, name, section links and social links while About, Projects, Skills, Education and Contact scroll beside it. Project cards show app screenshots and previews with a technology filter, like a typical developer portfolio or résumé site.">
+<meta name="claude:search" content="A dark, modern personal portfolio for a software developer in Phnom Penh, Cambodia. A top navigation bar sits above a full-width hero with a round, glowing portrait on the left and a large "Software Developer" title, social links and a Get in Touch button on the right, with soft blue rings in the background. About, Projects, Skills, Education and Contact follow in one column. Project cards show app screenshots and previews with a technology filter, like a typical developer portfolio or résumé site.">
 <meta name="description" content="Srong Kosal, software developer in Phnom Penh, Cambodia. Laravel, React and Node.js projects: a POS with barcode checkout, a football e-commerce store and a pharmacy system in Khmer.">
 <meta property="og:title" content="Srong Kosal · Software Developer">
 <meta property="og:description" content="Software developer in Phnom Penh. Laravel, React, Node.js.">
-<meta property="og:image" content="assets/photo.jpg">
+<meta property="og:image" content="https://srongkosal-dev.github.io/portfolio/assets/og.jpg">
 <meta name="theme-color" content="#0b1220">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233B98FF'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%230b1220'%3ESK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,43 +20,48 @@
 <div class="glow" aria-hidden="true"></div>
 <a class="skip" href="#about">Skip to content</a>
 
-<!-- Phone / tablet top bar -->
-<header class="topbar">
-  <a class="brand" href="#top"><span class="mark">SK</span>Srong Kosal</a>
-  <nav class="topnav" aria-label="Sections">
-    <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
-  </nav>
+<!-- Navigation -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Srong Kosal, back to top"><span class="mark" aria-hidden="true">SK</span><span>SRONG KOSAL</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#top">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn primary talk" href="#contact">Let's Talk</a>
+  </div>
 </header>
 
-<div class="layout" id="top">
-  <!-- Side panel -->
-  <aside class="side">
-    <div class="side-in">
-      <div class="who">
-        <img class="avatar" src="assets/photo.jpg" alt="Portrait of Srong Kosal" width="600" height="771">
-        <p class="open"><span class="dot" aria-hidden="true"></span>Open to work · Phnom Penh</p>
-      </div>
-      <h1>Srong Kosal</h1>
-      <p class="role">Software Developer</p>
-      <p class="pitch">I build web systems for Cambodian businesses: point of sale, online shops and pharmacy software, from the database to the screen.</p>
-
-      <nav class="toc" aria-label="Sections">
-        <a href="#about"><i></i>About</a>
-        <a href="#projects"><i></i>Projects</a>
-        <a href="#skills"><i></i>Skills</a>
-        <a href="#education"><i></i>Education</a>
-        <a href="#contact"><i></i>Contact</a>
-      </nav>
-
-      <div class="cta">
-        <a class="btn primary" href="#contact">Hire me</a>
-        <a class="btn ghost" id="cvBtn" href="#" hidden download>Download CV</a>
-        <a class="btn ghost" href="#projects">View projects</a>
-      </div>
-      <ul class="socials" id="socials" aria-label="Links"></ul>
+<!-- Hero -->
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="deco" aria-hidden="true">
+    <i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><i class="ring r4"></i>
+    <i class="spot s1"></i><i class="spot s2"></i><i class="spot s3"></i>
+  </div>
+  <div class="hero-in">
+    <div class="portrait">
+      <img src="assets/portrait.jpg" alt="Portrait of Srong Kosal" width="720" height="720" fetchpriority="high">
     </div>
-  </aside>
+    <div class="intro">
+      <p class="open"><span class="dot" aria-hidden="true"></span>Open to work · Phnom Penh</p>
+      <h1><span class="hey">Hey! I'm Srong Kosal</span><span class="title">Software Developer</span></h1>
+      <p class="pitch">I build web systems for Cambodian businesses: point of sale, online shops and pharmacy software, from the database to the screen.</p>
+      <div class="hero-actions">
+        <ul class="socials" id="socials" aria-label="Links"></ul>
+        <a class="btn primary" href="#contact">Get in Touch</a>
+        <a class="btn ghost" id="cvBtn" href="#" hidden download>Download CV</a>
+      </div>
+      <ul class="stack" aria-label="Main tools">
+        <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/laravel/laravel-original.svg" alt="" width="20" height="20">Laravel</li>
+        <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/react/react-original.svg" alt="" width="20" height="20">React</li>
+        <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/nodejs/nodejs-original.svg" alt="" width="20" height="20">Node.js</li>
+        <li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/mysql/mysql-original.svg" alt="" width="20" height="20">MySQL</li>
+      </ul>
+    </div>
+  </div>
+  <a class="scroll" href="#about" aria-label="Scroll to About"><span></span></a>
+</section>
 
+<div class="layout">
   <main class="main">
     <!-- ABOUT -->
     <section id="about" class="sec" aria-labelledby="about-h">
