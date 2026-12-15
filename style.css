@@ -134,12 +134,13 @@ p{margin:0 0 1em}
 .cart em{font-style:normal;color:#6a7891;text-align:center}
 .cart b{color:#0f1d33;white-space:nowrap}
 .cart p.tot{margin-top:auto;background:#0f2547;color:#fff}.cart p.tot b{color:#fff}
-.khqr{display:flex;flex-direction:column;align-items:center;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 6px rgba(15,37,71,.1);padding-bottom:4%}
-.kh{align-self:stretch;text-align:center;background:#E1232E;color:#fff;font-weight:800;padding:4%;letter-spacing:.04em}
-.qr{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:1px;width:62%;aspect-ratio:1;margin:7% 0 4%}
-.qr i{background:#0b1220}.qr i.o{background:transparent}
-.khqr b{color:#0f1d33;font-size:1.25em}
-.khqr small{color:#6a7891;font-size:.85em}
+.paybox{display:flex;flex-direction:column;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 6px rgba(15,37,71,.1);padding-bottom:5%}
+.ph{text-align:center;background:#3B98FF;color:#fff;font-weight:800;padding:5%;letter-spacing:.03em;margin-bottom:6%}
+.paybox p{display:flex;justify-content:space-between;gap:6px;margin:0 8% 5%;color:#4a5872}
+.paybox p b{color:#0f1d33}
+.paybox p.paid{border-top:1px dashed #c3cddd;padding-top:6%;margin-top:3%;font-weight:700;color:#0f1d33}
+.paybox p.paid b{font-size:1.25em;color:#16a34a}
+.paybox small{text-align:center;color:#16a34a;font-weight:700;font-size:.85em;margin-top:2%}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%}
 .tiles p{margin:0;padding:6% 8%;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(15,37,71,.08)}
 .tiles small{display:block;color:#6a7891;font-size:.85em}

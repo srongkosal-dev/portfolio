@@ -21,14 +21,14 @@ const PROJECTS = [
     kind: 'Point of sale for grocery shops and mini-marts',
     year: '2026',
     repo: 'https://github.com/srongkosal-dev/MiniMart', public: false,
-    summary: 'A responsive point of sale and store management system with Bakong KHQR payments, made for the way small shops in Cambodia sell.',
+    summary: 'A responsive point of sale and store management system with barcode checkout and split payments, made for the way small shops in Cambodia sell.',
     points: [
-      'Dynamic KHQR checkout with payment verify, retry and cancel',
+      'Barcode product search, discounts and split payments by cash, bank transfer and card',
       'Admin, manager and cashier roles with different access',
       'Products, suppliers, purchases, inventory and sales reports',
       'Idempotent checkout and 17 feature tests, so a retried request never sells twice'
     ],
-    tags: ['Laravel 12', 'React', 'Vite', 'MariaDB', 'KHQR'],
+    tags: ['Laravel 12', 'React', 'Vite', 'MariaDB'],
     filters: ['Laravel', 'React'],
     shot: 'pos', url: 'minimart.local/pos'
   },
@@ -67,13 +67,12 @@ const PROJECTS = [
 ];
 
 const MORE = [
-  { name: 'MobileNote', text: 'A notes app for phones, built with Flutter.', tech: 'Flutter', link: 'https://github.com/srongkosal/MobileNote' },
-  { name: 'First mobile app', text: 'My first Flutter and Dart app: widgets, layout and navigation.', tech: 'Flutter · Dart', link: 'https://github.com/srongkosal/First_mobile' },
+  { name: 'Flutter practice', text: 'A practice project from when I was learning Flutter and Dart.', tech: 'Flutter · Dart', link: 'https://github.com/srongkosal/First_mobile' },
   { name: 'Phone shop', text: 'An online phone shop built with Java Spring Boot and Maven.', tech: 'Java · Spring Boot', link: '' }
 ];
 
 const WAYS = [
-  { t: 'Built for local businesses', d: 'Bakong KHQR payments, Khmer-language screens, and roles that match how shops really work.' },
+  { t: 'Built for local businesses', d: 'Point-of-sale checkout, Khmer-language screens, and roles that match how shops really work.' },
   { t: 'Safe with data', d: 'Hashed passwords, role checks on the server, and secrets kept out of Git.' },
   { t: 'Reliable when things fail', d: 'Idempotent checkout and stock checks, so a network error never sells twice.' },
   { t: 'Tested and documented', d: 'Feature tests for the important flows, plus ER diagrams and clear READMEs.' }
@@ -85,7 +84,7 @@ const LOGOS = [
   ['PHP', 'php/php-original.svg'], ['Laravel', 'laravel/laravel-original.svg'], ['React', 'react/react-original.svg'],
   ['JavaScript', 'javascript/javascript-original.svg'], ['Node.js', 'nodejs/nodejs-original.svg'], ['Express', 'express/express-original.svg'],
   ['MySQL', 'mysql/mysql-original.svg'], ['SQL Server', 'microsoftsqlserver/microsoftsqlserver-original.svg'], ['Tailwind CSS', 'tailwindcss/tailwindcss-original.svg'],
-  ['Git', 'git/git-original.svg'], ['Flutter', 'flutter/flutter-original.svg'], ['Java', 'java/java-original.svg']
+  ['Git', 'git/git-original.svg'], ['Bootstrap', 'bootstrap/bootstrap-original.svg'], ['Java', 'java/java-original.svg']
 ];
 
 const SKILLS = [
@@ -93,8 +92,8 @@ const SKILLS = [
   { group: 'Back end', items: ['PHP', 'Laravel', 'Node.js', 'Express', 'REST APIs', 'JWT', 'Role-based access'] },
   { group: 'Databases', items: ['MySQL', 'MariaDB', 'SQL Server', 'SQLite', 'Oracle', 'ER diagrams'] },
   { group: 'Testing and tools', items: ['PHPUnit feature tests', 'Manual testing', 'Git and GitHub', 'Composer', 'npm', 'XAMPP'] },
-  { group: 'For Cambodian businesses', items: ['Bakong KHQR payments', 'Khmer-language interfaces', 'Point-of-sale workflows', 'Online stores'] },
-  { group: 'Also', items: ['Java', 'C/C++', 'Python', 'Flutter (Dart)', 'Khmer (native)', 'English'] }
+  { group: 'For Cambodian businesses', items: ['Khmer-language interfaces', 'Point-of-sale workflows', 'Online stores', 'Role-based dashboards'] },
+  { group: 'Also', items: ['Java', 'Khmer (native)', 'English'] }
 ];
 
 const EDUCATION = [
@@ -119,25 +118,6 @@ const ICON = {
 };
 const svg = (n, s = 20) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="currentColor" aria-hidden="true">${ICON[n]}</svg>`;
 
-/* Seeded random: the QR pattern looks the same on every visit */
-let seed = 7;
-const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-function qr() {
-  const n = 21, out = [];
-  const finder = (r, c) => {
-    for (const [fr, fc] of [[0, 0], [0, n - 7], [n - 7, 0]]) {
-      const y = r - fr, x = c - fc;
-      if (y >= 0 && y < 7 && x >= 0 && x < 7) return (y === 0 || y === 6 || x === 0 || x === 6 || (y > 1 && y < 5 && x > 1 && x < 5)) ? 1 : 0;
-    }
-    return -1;
-  };
-  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
-    const f = finder(r, c);
-    out.push((f === -1 ? rnd() > 0.5 : f === 1) ? '<i></i>' : '<i class="o"></i>');
-  }
-  return out.join('');
-}
-
 /* Drawn previews for apps that need a login to screenshot */
 const SHOTS = {
   pos: () => `
@@ -153,7 +133,7 @@ const SHOTS = {
             <p><span>Drinking water 1.5 L</span><em>6</em><b>$1.50</b></p>
             <p class="tot"><span>Total</span><em></em><b>$12.75</b></p>
           </div>
-          <div class="khqr"><div class="kh">KHQR</div><div class="qr">${qr()}</div><b>$12.75</b><small>Waiting for Bakong…</small></div>
+          <div class="paybox"><div class="ph">Split payment</div><p><span>Cash</span><b>$10.00</b></p><p><span>Bank transfer</span><b>$2.75</b></p><p class="paid"><span>Paid</span><b>$12.75</b></p><small>✓ Sale complete</small></div>
         </div>
       </div>
     </div>`,
