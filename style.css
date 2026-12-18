@@ -153,29 +153,6 @@ p{margin:0 0 1em}
 .link:hover{color:var(--accent2);border-color:var(--accent2)}
 .empty{color:var(--muted);text-align:center;padding:30px}
 
-/* drawn app previews */
-.app{position:absolute;inset:0;display:flex;background:#f4f7fc;color:#152238;font-size:clamp(9px,1.25vw,12.5px);line-height:1.35}
-.app-side{flex:none;width:13%;background:#0f2547;display:flex;flex-direction:column;align-items:center;gap:9%;padding-top:5%}
-.app-side.green{background:#0c3b34}
-.app-side b{color:#fff;font-size:1.05em;font-weight:800}
-.app-side i{width:38%;aspect-ratio:1;border-radius:6px;background:rgba(255,255,255,.18)}
-.app-side i.on{background:#3B98FF}
-.app-side.green i.on{background:#2fc29b}
-.app-main{flex:1;display:flex;flex-direction:column;padding:3.5% 4%;gap:5%;min-height:0}
-.app-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.app-top b{font-size:1.4em;color:#0f1d33}
-.app-top span{color:#6a7891}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%}
-.tiles p{margin:0;padding:6% 8%;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(15,37,71,.08)}
-.tiles small{display:block;color:#6a7891;font-size:.85em}
-.tiles b{font-size:1.45em;color:#0f1d33}
-.tiles .warn b{color:#c0262f}
-.rows{display:grid;gap:4%;align-content:start;flex:1;min-height:0}
-.rows p{margin:0;display:grid;grid-template-columns:minmax(0,1fr) 3em auto;gap:10px;align-items:center;padding:3% 4%;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(15,37,71,.08)}
-.rows p span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rows em{font-style:normal;font-weight:700;font-size:.85em;padding:2px 8px;border-radius:5px}
-.rows em.ok{background:#dcf5ea;color:#11704a}.rows em.low{background:#fde2e3;color:#b3141c}
-
 /* other projects */
 .more{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .more li>a,.more li>div{display:block;height:100%;padding:16px 18px;border-radius:var(--radius);border:1px solid var(--line);background:var(--bg2);transition:border-color .2s,background .2s}

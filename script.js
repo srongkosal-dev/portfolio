@@ -14,7 +14,7 @@ const CONTACT = {
 };
 
 /* Set public: true after you make a repository public on GitHub.
-   image: a real screenshot in assets/; otherwise a drawn preview (shot) is used. */
+   image: a real screenshot in assets/ (1200 × 750). */
 const PROJECTS = [
   {
     name: 'Coffee Shop POS',
@@ -58,11 +58,11 @@ const PROJECTS = [
       'Dashboards for admin, manager, pharmacist and cashier',
       'JWT sign-in with bcrypt-hashed passwords',
       'Medicine catalogue, checkout and invoice lookup',
-      'Low-stock alerts from the inventory'
+      'Expiry date and low-stock alerts for every medicine'
     ],
     tags: ['Node.js', 'Express', 'SQL Server', 'JWT', 'JavaScript'],
     filters: ['Node.js'],
-    shot: 'ph', url: 'pharmasys.local/dashboard'
+    image: 'assets/pharmasys.jpg', url: 'pharmasys.local/medicines'
   }
 ];
 
@@ -118,22 +118,6 @@ const ICON = {
 };
 const svg = (n, s = 20) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="currentColor" aria-hidden="true">${ICON[n]}</svg>`;
 
-/* Drawn previews for apps that need a login to screenshot */
-const SHOTS = {
-  ph: () => `
-    <div class="app">
-      <div class="app-side green"><b>Rx</b><i class="on"></i><i></i><i></i><i></i><i></i></div>
-      <div class="app-main">
-        <div class="app-top"><b lang="km">ផ្ទាំងគ្រប់គ្រង</b><span>Pharmacist</span></div>
-        <div class="tiles"><p><small>Sales today</small><b>$412.50</b></p><p><small>Invoices</small><b>38</b></p><p class="warn"><small>Low stock</small><b>4</b></p></div>
-        <div class="rows">
-          ${[['Paracetamol 500 mg', '240', 0], ['Amoxicillin 250 mg', '8', 1], ['Vitamin C 1000 mg', '96', 0], ['ORS sachet', '5', 1]]
-            .map(([n, q, low]) => `<p><span>${n}</span><span>${q}</span><em class="${low ? 'low' : 'ok'}">${low ? 'Low' : 'OK'}</em></p>`).join('')}
-        </div>
-      </div>
-    </div>`
-};
-
 /* ---------- About: how I work ---------- */
 $('#ways').innerHTML = WAYS.map(w => `<li><span class="tick">${svg('check', 16)}</span><div><b>${esc(w.t)}</b><p>${esc(w.d)}</p></div></li>`).join('');
 
@@ -142,9 +126,7 @@ const FILTERS = ['All', 'Laravel', 'React', 'Node.js'];
 let current = 'All';
 
 function media(p) {
-  const body = p.image
-    ? `<img src="${esc(p.image)}" alt="Screenshot of ${esc(p.name)}" loading="lazy" width="1200" height="750">`
-    : SHOTS[p.shot]();
+  const body = `<img src="${esc(p.image)}" alt="Screenshot of ${esc(p.name)}" loading="lazy" width="1200" height="750">`;
   return `<div class="frame"><div class="chrome"><i></i><i></i><i></i><span>${esc(p.url)}</span></div><div class="screen">${body}</div></div>`;
 }
 
